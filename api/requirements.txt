@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+torch==2.8.0
+transformers>=4.46,<5
+sentencepiece
+peft

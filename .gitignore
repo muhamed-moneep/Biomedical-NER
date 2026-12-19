@@ -1,0 +1,12 @@
+# big model files (share them with a download link instead)
+api/models/*
+!api/models/.gitkeep
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# notebooks checkpoints
+.ipynb_checkpoints/
