@@ -16,7 +16,7 @@ It serves the models we compared in the project (DSC 311, project idea #17). The
 | `distilbert` | DistilBERT | `06_distilbert_ner_model` |
 | `roberta_lora` | RoBERTa-base + LoRA adapter | `07_roberta_lora_ner_adapter` |
 
-Every folder inside `models/` that has a `config.json` (full model) or an `adapter_config.json`
+Every folder inside models/ that has a config.json (full model) or an adapter_config.json
 (LoRA) is loaded automatically at startup. The API name comes from the folder name.
 The full results of the comparison are in the main README of the project.
 
@@ -51,7 +51,7 @@ python -m uvicorn main:app
 ```
 Wait for `Application startup complete` (loading the models takes a few minutes on CPU),
 then open **http://127.0.0.1:8000/docs** (Swagger UI).
-Press `Ctrl + C` to stop the server.
+Press Ctrl + C to stop the server.
 
 ## Endpoints
 
@@ -70,7 +70,7 @@ Request body:
   "model": "roberta"
 }
 ```
-`model` is optional. If it is empty, the default model is used.
+model is optional. If it is empty, the default model is used (roberta)
 
 Response:
 ```json
@@ -83,11 +83,11 @@ Response:
   ]
 }
 ```
-`start` and `end` are character positions in the text you sent.
+"start" and "end" represent character positions in the text.
 
 ### Errors
 
-Invalid input returns a clear message with status code `400`: empty text, text longer than
+Invalid input returns a clear message with status code 400: empty text, text longer than
 20,000 characters, or an unknown model name (the message lists the available models).
 
 ## How it works
