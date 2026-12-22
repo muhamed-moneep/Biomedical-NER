@@ -2,7 +2,7 @@
 
 **DSC 311 - Basic of AI Skills | NLP track | Idea 17: Biomedical NER**
 
-We build and compare deep learning models that find **chemicals** and **diseases** in PubMed abstracts. The team fine-tunes six pretrained Hugging Face models and compares them with a CRF baseline, using the same data split, the same seed and entity-level scores. We also built a FastAPI backend, a small front end, a real-time client and a LoRA experiment (bonus).
+We build and compare deep learning models that find **chemicals** and **diseases**, The team fine-tunes six pretrained Hugging Face models and compares them with a CRF baseline, using the same data split, the same seed and entity-level scores. We also built a FastAPI backend, a small front end, a real-time client and a LoRA experiment (bonus).
 
 ## Dataset
 
