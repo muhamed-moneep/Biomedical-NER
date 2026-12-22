@@ -58,12 +58,32 @@ README.md
 | CRF (baseline) | 0.793 | 0.855 | 0.711 | 0.776 | 0.803 | 0.745 | - | - | - | - |
 | DistilBERT-base-cased | 0.782 | 0.738 | 0.809 | 0.772 | 0.831 | 0.701 | 65.19 | 248.7 | 0.75 | 2.46 |
 
+## f1 score
+<img width="1200" height="600" alt="image" src="https://github.com/user-attachments/assets/3d9ba4a7-506c-4d1d-9ee2-fc0854b3c592" />
+
+## precision and recall
+<img width="1350" height="600" alt="image" src="https://github.com/user-attachments/assets/ecb8da76-c7d8-4ee3-9da4-b7170540ef68" />
+
+## comparisons between accuracy, size and speed
+<img width="1800" height="675" alt="image" src="https://github.com/user-attachments/assets/f305e88e-ce37-4d69-a14e-a97506e64aa2" />
+
 Notes: size is the float32 weights in MB (for LoRA, the saved adapter, and `Params` counts only the trainable parameters). Inference time is for the whole test set (500 abstracts). Each model was timed once in its own notebook (Tesla T4, fp16, batch size 8), with two differences: DistilBERT used batch size 32 and a warm-up run, and in the ELECTRA, ALBERT and BERT notebooks the metric computation was still running during the timed prediction. So **only big gaps are reliable** (for example DeBERTa is about 3 times slower than RoBERTa), not small ones.
 
 ![F1 of every model](docs/f1_comparison.png)
 ![Precision, recall and F1](docs/precision_recall_f1.png)
 ![F1 for each entity type](docs/f1_by_entity_type.png)
 ![Accuracy vs size vs speed](docs/f1_vs_size_and_speed.png)
+
+## lora vs full tuning
+,Full fine-tuning,LoRA,Change
+Test F1,0.851,0.816,-0.035
+Val F1,0.862,0.822,-0.040
+Chemical F1,0.899,0.868,-0.031
+Disease F1,0.795,0.755,-0.040
+Trainable params,"124,058,885","298,757",0.24% of the full model
+Saved size (MB),473.3,1.15,412x smaller
+Training (min),1.13,1.38,1.22x the time
+Inference (s),3.95,7.19,1.82x the time
 
 ### What the results show
 
