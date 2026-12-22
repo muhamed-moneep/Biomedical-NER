@@ -6,7 +6,7 @@ We build and compare deep learning models that find **chemicals** and **diseases
 
 ## Dataset
 
-**BC5CDR** (BioCreative V Chemical-Disease Relation corpus), taken from the public repository `JHnlp/BioCreative-V-CDR-Corpus` on GitHub. The data notebook downloads it by itself if it is missing.
+**BC5CDR** (BioCreative V Chemical-Disease Relation corpus), taken from the public repository JHnlp/BioCreative-V-CDR-Corpus on GitHub. The data notebook downloads it by itself if it is missing.
 
 | Split | Abstracts | Chemical entities | Disease entities |
 |---|---|---|---|
@@ -14,7 +14,7 @@ We build and compare deep learning models that find **chemicals** and **diseases
 | Validation | 500 | 5,347 | 4,244 |
 | Test | 500 | 5,385 | 4,424 |
 
-Each word gets one of 5 BIO tags: `O`, `B-Chemical`, `I-Chemical`, `B-Disease`, `I-Disease`. Words are split with one fixed rule (the same in the data notebook and in the API), and long abstracts use a sliding window (max length 512, stride 128). Validation and test words are scored once.
+Each word gets one of 5 BIO tags: O, B-Chemical, I-Chemical, B-Disease, I-Disease. Words are split with one fixed rule (the same in the data notebook and in the API), and long abstracts use a sliding window (max length 512, stride 128). Validation and test words are scored once.
 
 ## Repository structure
 
@@ -140,7 +140,7 @@ streamlit run app.py
 ```
 It opens at http://localhost:8501. Choose a model, paste a text and the entities are shown in colour (chemicals yellow, diseases red).
 
-## Bonus features
+## additional features
 
 - **FastAPI backend:** see above (model chosen by the user, input validation, Swagger UI).
 - **Small front end:** Streamlit app in `frontend/`.
